@@ -1,0 +1,19 @@
+[project]
+name = "tinymlproject"
+version = "0.1.0"
+description = "TinyML Keyword Spotting with DS-CNN and INT8 Quantization"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "tensorflow>=2.15.0",
+    "tensorflow-datasets>=4.9.0",
+    "numpy>=1.24.0",
+    "matplotlib>=3.7.0",
+    "scikit-learn>=1.3.0",
+    "librosa>=0.10.0",
+    "soundfile>=0.12.0",
+    "pandas>=2.0.0",
+    "tqdm>=4.65.0",
+    "pydub>=0.25.0",
+    "seaborn>=0.12.0",
+]

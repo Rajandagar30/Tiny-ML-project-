@@ -1,0 +1,161 @@
+
+================================================================================
+TinyML KEYWORD SPOTTING PROJECT
+DS-CNN with INT8 Quantization for Microcontroller Deployment
+================================================================================
+
+================================================================================
+STEP 1: LOADING AND PREPARING DATASET
+================================================================================
+Loading Speech Commands dataset (v0.02)...
+Dataset loaded successfully!
+Total training samples: 85511
+Total validation samples: 10102
+Total test samples: 4890
+
+Filtering and remapping labels...
+Adding silence samples to training set...
+
+Preparing datasets...
+
+Dataset preparation complete!
+Number of classes: 12
+Classes: ['yes', 'no', 'up', 'down', 'left', 'right', 'on', 'off', 'stop', 'go', 'silence', 'unknown']
+
+Generating sample feature visualizations...
+Saved visualization to /Users/shreysingh/Main/btech/hwandsw/tinyMLProject/results/plots/sample_audio_unknown_0.png
+Saved visualization to /Users/shreysingh/Main/btech/hwandsw/tinyMLProject/results/plots/sample_audio_no_1.png
+Saved visualization to /Users/shreysingh/Main/btech/hwandsw/tinyMLProject/results/plots/sample_audio_on_2.png
+
+================================================================================
+STEP 2: TRAINING FP32 DS-CNN MODEL
+================================================================================
+
+Training new model...
+
+================================================================================
+TRAINING FP32 DS-CNN MODEL
+================================================================================
+
+Converting audio to features...
+
+Building model...
+
+--------------------------------------------------------------------------------
+Model: "DS_CNN"
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┓
+┃ Layer (type)                    ┃ Output Shape           ┃       Param # ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━┩
+│ input (InputLayer)              │ (None, 62, 40, 1)      │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ conv1 (Conv2D)                  │ (None, 62, 40, 64)     │           640 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ bn1 (BatchNormalization)        │ (None, 62, 40, 64)     │           256 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ relu1 (Activation)              │ (None, 62, 40, 64)     │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ ds_conv1_depthwise              │ (None, 62, 40, 64)     │           640 │
+│ (DepthwiseConv2D)               │                        │               │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ ds_conv1_bn1                    │ (None, 62, 40, 64)     │           256 │
+│ (BatchNormalization)            │                        │               │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ ds_conv1_relu1 (Activation)     │ (None, 62, 40, 64)     │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ ds_conv1_pointwise (Conv2D)     │ (None, 62, 40, 64)     │         4,160 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ ds_conv1_bn2                    │ (None, 62, 40, 64)     │           256 │
+│ (BatchNormalization)            │                        │               │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ ds_conv1_relu2 (Activation)     │ (None, 62, 40, 64)     │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dropout1 (Dropout)              │ (None, 62, 40, 64)     │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ ds_conv2_depthwise              │ (None, 62, 40, 64)     │           640 │
+│ (DepthwiseConv2D)               │                        │               │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ ds_conv2_bn1                    │ (None, 62, 40, 64)     │           256 │
+│ (BatchNormalization)            │                        │               │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ ds_conv2_relu1 (Activation)     │ (None, 62, 40, 64)     │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ ds_conv2_pointwise (Conv2D)     │ (None, 62, 40, 64)     │         4,160 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ ds_conv2_bn2                    │ (None, 62, 40, 64)     │           256 │
+│ (BatchNormalization)            │                        │               │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ ds_conv2_relu2 (Activation)     │ (None, 62, 40, 64)     │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dropout2 (Dropout)              │ (None, 62, 40, 64)     │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ ds_conv3_depthwise              │ (None, 62, 40, 64)     │           640 │
+│ (DepthwiseConv2D)               │                        │               │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ ds_conv3_bn1                    │ (None, 62, 40, 64)     │           256 │
+│ (BatchNormalization)            │                        │               │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ ds_conv3_relu1 (Activation)     │ (None, 62, 40, 64)     │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ ds_conv3_pointwise (Conv2D)     │ (None, 62, 40, 64)     │         4,160 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ ds_conv3_bn2                    │ (None, 62, 40, 64)     │           256 │
+│ (BatchNormalization)            │                        │               │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ ds_conv3_relu2 (Activation)     │ (None, 62, 40, 64)     │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dropout3 (Dropout)              │ (None, 62, 40, 64)     │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ ds_conv4_depthwise              │ (None, 62, 40, 64)     │           640 │
+│ (DepthwiseConv2D)               │                        │               │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ ds_conv4_bn1                    │ (None, 62, 40, 64)     │           256 │
+│ (BatchNormalization)            │                        │               │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ ds_conv4_relu1 (Activation)     │ (None, 62, 40, 64)     │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ ds_conv4_pointwise (Conv2D)     │ (None, 62, 40, 64)     │         4,160 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ ds_conv4_bn2                    │ (None, 62, 40, 64)     │           256 │
+│ (BatchNormalization)            │                        │               │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ ds_conv4_relu2 (Activation)     │ (None, 62, 40, 64)     │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dropout4 (Dropout)              │ (None, 62, 40, 64)     │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ gap (GlobalAveragePooling2D)    │ (None, 64)             │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ fc (Dense)                      │ (None, 12)             │           780 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ softmax (Activation)            │ (None, 12)             │             0 │
+└─────────────────────────────────┴────────────────────────┴───────────────┘
+ Total params: 22,924 (89.55 KB)
+ Trainable params: 21,772 (85.05 KB)
+ Non-trainable params: 1,152 (4.50 KB)
+--------------------------------------------------------------------------------
+
+Model Statistics (FP32):
+  Total parameters: 22,924
+  Trainable parameters: 21,772
+  Model size: 89.55 KB (0.09 MB)
+Traceback (most recent call last):
+  File "/Users/shreysingh/Main/btech/hwandsw/tinyMLProject/main.py", line 221, in <module>
+    main()
+    ~~~~^^
+  File "/Users/shreysingh/Main/btech/hwandsw/tinyMLProject/main.py", line 214, in main
+    run_full_pipeline(
+    ~~~~~~~~~~~~~~~~~^
+        skip_training=args.skip_training,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        visualize=not args.no_visualize
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/shreysingh/Main/btech/hwandsw/tinyMLProject/main.py", line 63, in run_full_pipeline
+    model, history = train_model(train_dataset, val_dataset, epochs=config.EPOCHS)
+                     ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/shreysingh/Main/btech/hwandsw/tinyMLProject/train.py", line 81, in train_model
+    ram_usage = estimate_ram_usage(model)
+  File "/Users/shreysingh/Main/btech/hwandsw/tinyMLProject/model.py", line 159, in estimate_ram_usage
+    output_shape = layer.output_shape
+                   ^^^^^^^^^^^^^^^^^^
+AttributeError: 'InputLayer' object has no attribute 'output_shape'
